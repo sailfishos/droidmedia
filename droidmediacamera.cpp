@@ -125,6 +125,12 @@ public:
                 }
                 break;
 
+            case CAMERA_MSG_RAW_IMAGE_NOTIFY:
+                if (m_cam->m_cb.raw_image_notify_cb) {
+                    m_cam->m_cb.raw_image_notify_cb(m_cam->m_cb_data);
+                }
+                break;
+
             case CAMERA_MSG_FOCUS:
                 if (m_cam->m_cb.focus_cb) {
                     m_cam->m_cb.focus_cb(m_cam->m_cb_data, ext1);
