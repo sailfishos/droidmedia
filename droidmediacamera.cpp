@@ -22,11 +22,13 @@
 #include "allocator.h"
 #endif
 #include <stdio.h>
+#if ANDROID_MAJOR >= 6
 #include <string>
+#endif
 #include <camera/Camera.h>
 #include <camera/CameraParameters.h>
 #include <android/log.h>
-#if ANDROID_MAJOR > 5 || (ANDROID_MAJOR == 5 && ANDROID_MINOR >= 1)
+#if ANDROID_MAJOR >= 6
 #include <binder/Binder.h>
 #include <binder/IInterface.h>
 #include <binder/IServiceManager.h>
@@ -332,7 +334,7 @@ bool droid_media_camera_get_info(DroidMediaCameraInfo *info, int camera_number)
 
 static bool set_torch_mode_for_camera(const char *camera_id, bool enabled)
 {
-#if ANDROID_MAJOR > 5 || (ANDROID_MAJOR == 5 && ANDROID_MINOR >= 1)
+#if ANDROID_MAJOR >= 6
     if (!camera_id) {
         ALOGE("No camera id specified");
         return false;
@@ -396,7 +398,7 @@ static bool set_torch_mode_for_camera(const char *camera_id, bool enabled)
 #else
     (void)camera_id;
     (void)enabled;
-    ALOGW("Camera service torch mode is not supported before Android 5.1");
+    ALOGW("Camera service torch mode is not supported before Android 6");
     return false;
 #endif
 }
