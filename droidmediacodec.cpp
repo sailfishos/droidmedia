@@ -698,7 +698,15 @@ DroidMediaCodec *droid_media_codec_create(DroidMediaCodecBuilder& builder)
       || meta->flags & DROID_MEDIA_CODEC_NO_MEDIA_BUFFER) {
     // Nothing
   } else {
+#ifdef DROIDMEDIA_CODEC_MAX_ACQUIRED_BUFFERS
+    // Some OMX components (e.g. MTK MtkOmxVdec on Android 6) reject an output
+    // nBufferCountActual above their own default, so the native window must
+    // not report more min undequeued buffers than the component's slack.
+    queue = new DroidMediaBufferQueue("DroidMediaCodecBufferQueue",
+                                      DROIDMEDIA_CODEC_MAX_ACQUIRED_BUFFERS);
+#else
     queue = new DroidMediaBufferQueue("DroidMediaCodecBufferQueue");
+#endif
     window = queue->window();
 #if ANDROID_MAJOR >= 7
     if (!queue->connectListener()) {

@@ -62,7 +62,7 @@ void DroidMediaBufferQueueListener::onBuffersReleased()
   }
 }
 
-_DroidMediaBufferQueue::_DroidMediaBufferQueue(const char *name) :
+_DroidMediaBufferQueue::_DroidMediaBufferQueue(const char *name, int maxAcquiredBuffers) :
   m_listener(new DroidMediaBufferQueueListener(this)),
   m_data(0) {
 
@@ -81,7 +81,9 @@ _DroidMediaBufferQueue::_DroidMediaBufferQueue(const char *name) :
   // Some devices require more than 2 buffers. Codec2 B-frames even more,
   // since they come out of order and gst-droid holds all the frames until the oldest one becomes available.
   // However, MAX_MAX_ACQUIRED_BUFFERS doesn't work either.
-  auto maxAcquiredBuffers = android::BufferQueue::NUM_BUFFER_SLOTS / 2;
+  if (maxAcquiredBuffers <= 0) {
+    maxAcquiredBuffers = android::BufferQueue::NUM_BUFFER_SLOTS / 2;
+  }
   auto err = m_queue->setMaxAcquiredBufferCount(maxAcquiredBuffers);
   if (err != android::OK) {
       ALOGE("Failed to set %d maxAcquiredBufferCount, falling back to 4. Error 0x%x", maxAcquiredBuffers, -err);
