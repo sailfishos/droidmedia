@@ -65,7 +65,7 @@ public:
 
 struct _DroidMediaBufferQueue : public android::RefBase {
 public:
-  _DroidMediaBufferQueue(const char *name);
+  _DroidMediaBufferQueue(const char *name, int maxAcquiredBuffers = 0);
   ~_DroidMediaBufferQueue();
 
   bool connectListener();
