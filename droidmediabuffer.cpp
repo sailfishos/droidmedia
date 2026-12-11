@@ -48,7 +48,9 @@ _DroidMediaBuffer::_DroidMediaBuffer(DroidMediaBufferItem& buffer,
     format = buffer.mGraphicBuffer->format;
     usage  = buffer.mGraphicBuffer->usage;
     handle = buffer.mGraphicBuffer->handle;
+#if ANDROID_MAJOR >= 8
     layerCount = 1;
+#endif
 
     common.incRef = incRef;
     common.decRef = decRef;
@@ -70,7 +72,9 @@ _DroidMediaBuffer::_DroidMediaBuffer(android::sp<android::GraphicBuffer>& buffer
     format = m_buffer->format;
     usage  = m_buffer->usage;
     handle = m_buffer->handle;
+#if ANDROID_MAJOR >= 8
     layerCount = 1;
+#endif
 
     common.incRef = incRef;
     common.decRef = decRef;
