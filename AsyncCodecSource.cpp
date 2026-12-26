@@ -473,8 +473,20 @@ void AsyncCodecSource::onMessageReceived(const sp<AMessage> &msg) {
             memcpy(buffer->data(), out_buffer->data(), out_buffer->size());
 #if ANDROID_MAJOR >= 9
             buffer->meta_data().setInt64(kKeyTime, timeUs);
+            if (flags & MediaCodec::BUFFER_FLAG_CODECCONFIG) {
+                buffer->meta_data().setInt32(kKeyIsCodecConfig, 1);
+            }
+            if (flags & MediaCodec::BUFFER_FLAG_SYNCFRAME) {
+                buffer->meta_data().setInt32(kKeyIsSyncFrame, 1);
+            }
 #else
             buffer->meta_data()->setInt64(kKeyTime, timeUs);
+            if (flags & MediaCodec::BUFFER_FLAG_CODECCONFIG) {
+                buffer->meta_data()->setInt32(kKeyIsCodecConfig, 1);
+            }
+            if (flags & MediaCodec::BUFFER_FLAG_SYNCFRAME) {
+                buffer->meta_data()->setInt32(kKeyIsSyncFrame, 1);
+            }
 #endif
             Mutexed<Output>::Locked me(mOutput);
             me->mBufferQueue.push_back(buffer);

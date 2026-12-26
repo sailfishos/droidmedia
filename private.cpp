@@ -136,6 +136,7 @@ void _DroidMediaBufferQueue::attachToCameraPreview(android::sp<android::Camera>&
 
 void _DroidMediaBufferQueue::attachToCameraVideo(android::sp<android::Camera>& camera) {
 #if ANDROID_MAJOR >= 9
+    m_queue->setConsumerUsageBits(android::GraphicBuffer::USAGE_HW_VIDEO_ENCODER);
     camera->setVideoTarget(m_producer);
 #endif
 }
